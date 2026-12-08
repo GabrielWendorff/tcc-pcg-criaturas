@@ -58,6 +58,10 @@ const DICAS := {
 var _fundo: Control
 var _raiz: Control
 var _menu: MenuEscolhas
+## Titulo e a faixa escura atras dele. So a RAIZ os mostra: os cartoes de slot e o
+## campo de seed sao centrados na tela inteira e, em janela baixa, ficavam por cima
+## do titulo, com as letras aparecendo entre os cartoes.
+var _titulo: Array[Control] = []
 var _slots: PainelSlots
 var _seed: PainelNovaPartida
 var _opcoes: PainelOpcoes
@@ -155,6 +159,7 @@ func _montar_titulo() -> void:
 	faixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(faixa)
 	add_child(caixa)
+	_titulo = [faixa, caixa]
 
 	var nome := nome_do_jogo()
 	# Sombreado, e nao sobre painel: o titulo fica direto sobre o ceu desenhado,
@@ -229,6 +234,8 @@ func _montar_rodape() -> void:
 func _ir_para(pagina: Pagina) -> void:
 	_pagina = pagina
 	_raiz.visible = pagina == Pagina.RAIZ
+	for no: Control in _titulo:
+		no.visible = pagina == Pagina.RAIZ
 	if pagina == Pagina.RAIZ:
 		_abrir_raiz()
 	else:
